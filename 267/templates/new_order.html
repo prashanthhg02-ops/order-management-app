@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create order{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('orders') }}">Orders</a> <span class="crumb-separator">/</span> New{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">SALES & FULFILLMENT</p><h1>Create order</h1><p class="muted">Choose a customer and add products to the order.</p></div></div>
+{% if not customers %}<div class="notice">Add a customer before creating an order. <a href="{{ url_for('customers') }}">Go to customers →</a></div>{% endif %}
+{% if not products %}<div class="notice">Add a product before creating an order. <a href="{{ url_for('products') }}">Go to products →</a></div>{% endif %}
+<form method="post" class="panel form-panel">
+  <div class="form-section"><div><h2>Customer</h2><p class="muted">Who is this order for?</p></div><div class="field"><label for="customer_id">Customer</label><select id="customer_id" name="customer_id" required><option value="">Select a customer</option>{% for customer in customers %}<option value="{{ customer.id }}">{{ customer.name }}</option>{% endfor %}</select></div></div>
+  <div class="form-section product-form-section"><div><h2>Order items</h2><p class="muted">Available stock is shown for each product.</p></div><div class="order-lines">
+    {% for row in range(5) %}<div class="order-line"><div class="field"><label for="product-{{ row }}">Product{% if row == 0 %} <span class="required">*</span>{% endif %}</label><select id="product-{{ row }}" name="product_id" {% if row == 0 %}required{% endif %}><option value="">Choose a product</option>{% for product in products %}<option value="{{ product.id }}" {{ 'disabled' if product.stock == 0 else '' }}>{{ product.name }} · ${{ "%.2f"|format(product.price) }} · {{ product.stock }} in stock</option>{% endfor %}</select></div><div class="field quantity-field"><label for="quantity-{{ row }}">Qty</label><input id="quantity-{{ row }}" name="quantity" type="number" min="1" value="{{ 1 if row == 0 else '' }}" placeholder="—" {% if row == 0 %}required{% endif %}></div></div>{% endfor %}
+  </div></div>
+  <div class="form-actions"><a class="button secondary" href="{{ url_for('orders') }}">Cancel</a><button class="button primary" type="submit" {% if not customers or not products %}disabled{% endif %}>Create order</button></div>
+</form>
+{% endblock %}

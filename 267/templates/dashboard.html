@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h1>Overview</h1><p class="muted">A clear view of your orders and operations.</p></div><a class="button primary" href="{{ url_for('new_order') }}">＋ Create order</a></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-icon purple">▤</div><span class="stat-label">Total orders</span><strong>{{ summary.orders }}</strong><span class="stat-note">All time</span></article>
+  <article class="stat-card"><div class="stat-icon blue">♙</div><span class="stat-label">Customers</span><strong>{{ summary.customers }}</strong><span class="stat-note">Registered customers</span></article>
+  <article class="stat-card"><div class="stat-icon orange">◈</div><span class="stat-label">Products</span><strong>{{ summary.products }}</strong><span class="stat-note">In your catalog</span></article>
+  <article class="stat-card"><div class="stat-icon green">$</div><span class="stat-label">Order value</span><strong>${{ "%.2f"|format(summary.revenue) }}</strong><span class="stat-note">Excludes cancelled orders</span></article>
+</div>
+<div class="content-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>Recent orders</h2><p class="muted">Your latest customer orders</p></div><a class="text-link" href="{{ url_for('orders') }}">View all →</a></div>
+    {% if orders %}<div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th class="align-right">TOTAL</th></tr></thead><tbody>
+    {% for order in orders %}<tr><td><a class="order-link" href="{{ url_for('order_detail', order_id=order.id) }}">#{{ "%04d"|format(order.id) }}</a></td><td>{{ order.customer_name }}</td><td>{{ order.created_at }}</td><td><span class="badge {{ order.status|lower }}">{{ order.status }}</span></td><td class="align-right">${{ "%.2f"|format(order.total) }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-state"><span>▤</span><h3>No orders yet</h3><p>Create an order to see it here.</p><a class="button secondary" href="{{ url_for('new_order') }}">Create your first order</a></div>{% endif %}
+  </section>
+  <section class="panel inventory-panel"><div class="panel-heading"><div><h2>Stock watch</h2><p class="muted">Products with 5 units or fewer</p></div><a class="text-link" href="{{ url_for('products') }}">Manage →</a></div>
+    {% if low_stock %}<div class="stock-list">{% for item in low_stock %}<div class="stock-row"><span class="product-bullet">{{ item.name[:1]|upper }}</span><span class="stock-name">{{ item.name }}</span><span class="stock-count {{ 'out' if item.stock == 0 else '' }}">{{ item.stock }} left</span></div>{% endfor %}</div>{% else %}<div class="stock-empty"><span class="stock-check">✓</span><p>All stocked up</p><small>No products are running low.</small></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

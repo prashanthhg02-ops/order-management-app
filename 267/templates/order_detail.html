@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ "%04d"|format(order.id) }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('orders') }}">Orders</a> <span class="crumb-separator">/</span> #{{ "%04d"|format(order.id) }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ORDER DETAILS</p><h1>Order #{{ "%04d"|format(order.id) }}</h1><p class="muted">Created {{ order.created_at }}</p></div><span class="badge large {{ order.status|lower }}">{{ order.status }}</span></div>
+<div class="content-grid detail-grid"><section class="panel"><div class="panel-heading"><div><h2>Items</h2><p class="muted">Products included in this order</p></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>UNIT PRICE</th><th>QUANTITY</th><th class="align-right">SUBTOTAL</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.name }}</td><td>${{ "%.2f"|format(item.unit_price) }}</td><td>{{ item.quantity }}</td><td class="align-right">${{ "%.2f"|format(item.unit_price * item.quantity) }}</td></tr>{% endfor %}<tr class="total-row"><td colspan="3">Order total</td><td class="align-right">${{ "%.2f"|format(order.total) }}</td></tr></tbody></table></div></section>
+<section class="panel details-panel"><h2>Customer</h2><span class="customer-avatar large-avatar">{{ order.customer_name[:1]|upper }}</span><h3>{{ order.customer_name }}</h3><a href="mailto:{{ order.customer_email }}">{{ order.customer_email }}</a><div class="detail-divider"></div><span class="stat-label">ORDER STATUS</span><span class="badge {{ order.status|lower }}">{{ order.status }}</span></section></div>
+{% endblock %}

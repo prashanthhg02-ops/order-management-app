@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block breadcrumb %}Not found{% endblock %}
+{% block content %}<div class="empty-state page-empty"><span>?</span><h3>Order not found</h3><p>This order may have been removed or the link is incorrect.</p><a class="button secondary" href="{{ url_for('orders') }}">Back to orders</a></div>{% endblock %}

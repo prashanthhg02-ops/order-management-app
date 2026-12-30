@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block breadcrumb %}Customers{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h1>Customers</h1><p class="muted">Keep customer details organized alongside their orders.</p></div></div>
+<div class="content-grid customer-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>All customers</h2><p class="muted">{{ customers|length }} customer{{ '' if customers|length == 1 else 's' }}</p></div></div>
+    {% if customers %}<div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>ORDERS</th></tr></thead><tbody>
+    {% for customer in customers %}<tr><td><span class="customer-cell"><span class="customer-avatar">{{ customer.name[:1]|upper }}</span>{{ customer.name }}</span></td><td>{{ customer.email }}</td><td>{{ customer.order_count }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-state"><span>♙</span><h3>No customers yet</h3><p>Add your first customer to get started.</p></div>{% endif %}
+  </section>
+  <section class="panel add-panel"><div class="panel-heading"><div><h2>Add a customer</h2><p class="muted">Create a customer profile.</p></div></div><form method="post" class="stacked-form"><div class="field"><label for="name">Full name</label><input id="name" name="name" required maxlength="120" placeholder="e.g. Jordan Lee"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="254" placeholder="jordan@example.com"></div><button class="button primary" type="submit">Add customer</button></form></section>
+</div>
+{% endblock %}

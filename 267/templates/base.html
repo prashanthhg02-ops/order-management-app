@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Orderly{% endblock %} · Orderly</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">O</span><span>orderly<span class="brand-dot">.</span><small>ORDER MANAGEMENT</small></span></a>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+        <a class="{{ 'active' if request.endpoint in ['orders', 'new_order', 'order_detail'] else '' }}" href="{{ url_for('orders') }}"><span>▤</span> Orders</a>
+        <a class="{{ 'active' if request.endpoint == 'products' else '' }}" href="{{ url_for('products') }}"><span>◈</span> Products</a>
+        <a class="{{ 'active' if request.endpoint == 'customers' else '' }}" href="{{ url_for('customers') }}"><span>♙</span> Customers</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> SQLite database <small>LOCAL WORKSPACE</small></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><span>Workspace <span class="crumb-separator">/</span> {% block breadcrumb %}Overview{% endblock %}</span><span class="avatar">OM</span></header>
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer>Orderly <span>·</span> Orders, inventory, and customers in one place.</footer>
+    </main>
+  </div>
+</body>
+</html>
